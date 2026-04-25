@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sattorov Sherbek | Frontend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========== YORUG' (LIGHT) RANG — asosiy ========== */
+        :root {
+            --bg-deep: #f0f4fa;
+            --bg-surface: #ffffff;
+            --card-glass: rgba(255, 255, 255, 0.85);
+            --border-neon: rgba(0, 150, 130, 0.35);
+            --text-primary: #0a1a2a;
+            --text-dim: #2c4c6c;
+            --accent-cyan: #008b74;
+            --accent-purple: #7c51b3;
+            --ai-glow: 0 4px 14px rgba(0, 139, 116, 0.2);
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05);
+            --input-bg: #ffffff;
+            --border-light: #cbdde6;
+        }
+
+        /* Agar qorong'i rejim kerak bo'lsa (button), lekin default yorug' */
+        body.dark {
+            --bg-deep: #03050a;
+            --bg-surface: #0a0e1a;
+            --card-glass: rgba(15, 20, 35, 0.75);
+            --border-neon: rgba(0, 255, 210, 0.3);
+            --text-primary: #ffffff;
+            --text-dim: #b0c4de;
+            --accent-cyan: #00ffd0;
+            --accent-purple: #b77eff;
+            --input-bg: #11151f;
+            --border-light: #1e2a3a;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background 0.3s ease, color 0.2s;
+            overflow-x: hidden;
+        }
+
+        /* ========== AI STYLE NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            max-width: 1250px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 80px;
+            border: 1px solid var(--border-neon);
+            padding: 10px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark .navbar {
+            background: rgba(10, 14, 26, 0.85);
+        }
+
+        .navbar.scrolled {
+            top: 8px;
+            width: 92%;
+            background: rgba(255, 255, 255, 0.98);
+            border-color: var(--accent-cyan);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-dim);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 2px var(--accent-cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-neon);
+            width: 38px;
+            height: 38px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding-top: 120px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            scroll-margin-top: 100px;
+        }
+
+        /* hero ai */
+        .hero-ai {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            gap: 8px;
+            background: rgba(0, 139, 116, 0.1);
+            border-radius: 60px;
+            padding: 6px 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(120deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-dim);
+            margin-bottom: 32px;
+            max-width: 450px;
+        }
+
+        .ai-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 28px;
+            padding: 12px 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-number {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .ai-oracle {
+            background: linear-gradient(145deg, #ffffff, #f5f9ff);
+            border-radius: 48px;
+            padding: 32px;
+            border: 1px solid var(--border-neon);
+            text-align: center;
+            box-shadow: var(--ai-glow);
+        }
+
+        body.dark .ai-oracle {
+            background: linear-gradient(145deg, #0a0e1a, #0c1122);
+        }
+
+        /* cards */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--accent-cyan);
+        }
+
+        .skills-matrix {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .skill-node {
+            background: var(--card-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 60px;
+            padding: 10px 26px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .projects-grid-ai {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .proj-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-neon);
+            border-radius: 32px;
+            padding: 28px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-cyan);
+        }
+
+        .timeline-ai {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .tl-node {
+            display: flex;
+            gap: 24px;
+        }
+
+        .tl-badge {
+            width: 52px;
+            height: 52px;
+            background: var(--bg-surface);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .contact-ai {
+            background: var(--card-glass);
+            border-radius: 48px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            border: 1px solid var(--border-neon);
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px;
+            border-top: 1px solid var(--border-neon);
+            color: var(--text-dim);
+        }
+
+        /* modal */
+        .modal-ai {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-ai.open {
+            display: flex;
+        }
+
+        .modal-container-ai {
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            background: var(--bg-surface);
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--accent-cyan);
+        }
+
+        /* admin panel */
+        .admin-panel-ai {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-panel-ai.open {
+            display: flex;
+        }
+
+        .admin-card-ai {
+            background: var(--bg-surface);
+            border-radius: 40px;
+            width: 500px;
+            max-width: 90%;
+            padding: 32px;
+            border: 1px solid var(--accent-cyan);
+        }
+
+        input,
+        textarea,
+        select {
+            background: var(--input-bg);
+            border: 1px solid var(--border-neon);
+            border-radius: 28px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            width: 100%;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                width: 94%;
+                padding: 8px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-ai {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid-ai {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-ai {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        .fade-ai {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .fade-ai.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AI-STYLE NAVBAR (light theme) -->
+    <nav class="navbar" id="aiNavbar">
+        <div class="logo" style="font-weight:700; font-size:1.4rem; color: var(--text-primary);">sherbek<span
+                style="color:#008b74;">dev</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">boshlang‘ich</a></li>
+            <li><a href="#about" class="nav-link">intellekt</a></li>
+            <li><a href="#skills" class="nav-link">kompetensiya</a></li>
+            <li><a href="#projects" class="nav-link">loyihalar</a></li>
+            <li><a href="#journey" class="nav-link">tarix</a></li>
+            <li><a href="#contact" class="nav-link">aloqa</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggleAI"><i class="bi bi-moon-stars"></i></button>
+            <button class="icon-btn" onclick="openAdminAI()"><i class="bi bi-shield-lock"></i></button>
+            <a href="https://t.me/sattorov_dev" target="_blank" class="icon-btn"><i class="bi bi-telegram"></i></a>
+            <a href="https://github.com/sherbekdev" target="_blank" class="icon-btn"><i class="bi bi-github"></i></a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero with AI vibe -->
+        <section id="hero">
+            <div class="hero-ai">
+                <div class="fade-ai">
+                    <h1 class="hero-title">Sattorov <span class="hero-gradient">Sherbek</span><br>frontend · 17 yosh
+                    </h1>
+                    <p class="hero-desc">Sun'iy intellekt yordamida tez, toza va aqlli interfeyslar yarataman. Real
+                        vaqtda tahlil, optimallashtirish va ijodkorlik.</p>
+                    <div class="ai-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">8+</div>
+                            <div>oy tajriba</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div>tajriba</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15+</div>
+                            <div>loyiha</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-oracle fade-ai">
+                    <i class="bi bi-person-badge" style="font-size: 2.5rem; color: var(--accent-cyan);"></i>
+                    <h3>Sherbek haqida</h3>
+                    <p style="color: var(--text-dim); margin-top: 12px;">"Sherbekning kodi statistik jihatdan 98%
+                        samarali. Uning dizaynlari foydalanuvchi tajribasini 2x yaxshilaydi."</p>
+                    <div style="margin-top: 20px;"><i class="bi bi-chat-dots"></i> tahlil</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- about -->
+        <section id="about">
+            <div class="section-title fade-ai"><i class="bi bi-mic"></i> / haqimda</div>
+            <div class="projects-grid-ai" style="grid-template-columns: repeat(3,1fr);">
+                <div class="proj-card fade-ai"><i class="bi bi-lightbulb"
+                        style="font-size:2rem; color:var(--accent-cyan)"></i>
+                    <h3 style="margin:12px 0">Yondashuv</h3>
+                    <p style="color:var(--text-dim)">Har bir loyihada avtomatik test va pattern recognition orqali
+                        tezkor xatolarni bartaraf qilaman.</p>
+                </div>
+                <div class="proj-card fade-ai"><i class="bi bi-code-square"
+                        style="font-size:2rem; color:var(--accent-cyan)"></i>
+                    <h3 style="margin:12px 0">neural kod</h3>
+                    <p style="color:var(--text-dim)">GPT + local modellar yordamida kodni refactor qilish,
+                        dokumentatsiya yaratish.</p>
+                </div>
+                <div class="proj-card fade-ai"><i class="bi bi-graph-up"
+                        style="font-size:2rem; color:var(--accent-cyan)"></i>
+                    <h3 style="margin:12px 0">real-time metrics</h3>
+                    <p style="color:var(--text-dim)">Analytics — foydalanuvchi harakatlarini kuzatib, interfeysni
+                        optimallashtiraman.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- skills -->
+        <section id="skills">
+            <div class="section-title fade-ai"><i class="bi bi-cpu"></i> / texnologik aql</div>
+            <div class="skills-matrix fade-ai">
+                <span class="skill-node">JavaScript (ES2024)</span><span class="skill-node">React + Hooks</span><span
+                    class="skill-node">Next.js</span>
+                <span class="skill-node">Tailwind / CSS3</span><span class="skill-node">Git / CI</span><span
+                    class="skill-node">REST & GraphQL</span>
+                <span class="skill-node">Prompt Engineering</span><span class="skill-node">Figma AI Plugins</span><span
+                    class="skill-node">Vercel AI SDK</span>
+            </div>
+        </section>
+
+        <!-- journey timeline -->
+        <section id="journey">
+            <div class="section-title fade-ai"><i class="bi bi-clock-history"></i> / yo'l</div>
+            <div class="timeline-ai">
+                <div class="tl-node fade-ai">
+                    <div class="tl-badge"><i class="bi bi-1-circle"></i></div>
+                    <div>
+                        <h3>2024 sentabr — kodlash boshlandi</h3>
+                        <p>Ilk marta GitHub Copilot va GPT bilan to'liq interaktiv sayt yaratdim.</p>
+                    </div>
+                </div>
+                <div class="tl-node fade-ai">
+                    <div class="tl-badge"><i class="bi bi-2-circle"></i></div>
+                    <div>
+                        <h3>2025 yanvar — integratsiya</h3>
+                        <p>Hugging Face API va TensorFlow.js bilan real vaqtda ob-havo va tavsiyalar tizimi.</p>
+                    </div>
+                </div>
+                <div class="tl-node fade-ai">
+                    <div class="tl-badge"><i class="bi bi-3-circle"></i></div>
+                    <div>
+                        <h3>2025 mart — hozir</h3>
+                        <p>Frontend agenti, chat-assistant va aqlli komponentlar ustida ishlayapman.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="sw no-top" id="projects">
+            <div class="sec-label fi">loyihalar</div>
+            <div class="proj-grid">
+                <div class="proj-card fi" onclick="window.open('https://shsjjjajsjsj-beep.github.io/todo/')"
+                    style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"><i class="bi bi-check2-square"></i></div><i
+                            class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Todo List</div>
+                    <div class="proj-desc">Vazifalar qo'shish, bajarish va o'chirish mumkin bo'lgan to-do ilova.</div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+                <div class="proj-card fi" data-d="1" onclick="window.open('https://shsjjjajsjsj-beep.github.io/Pet-/')"
+                    style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"></i></div><i class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Pet Shop</div>
+                    <div class="proj-desc">Hayvonlar oziq-ovqati.
+                    </div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+                <div class="proj-card fi" data-d="2"
+                    onclick="window.open('https://shsjjjajsjsj-beep.github.io/Calculator-2/')" style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"><i class="bi bi-calculator"></i></div><i
+                            class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Kalkulyator</div>
+                    <div class="proj-desc">To'liq ishlaydigan kalkulyator. Barcha asosiy amallar va klaviatura
+                        qo'llab-quvvatlash.</div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+                <div class="proj-card fi" onclick="window.open('https://shsjjjajsjsj-beep.github.io/Tosh/')"
+                    style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"><i class="bi bi-joystick"></i></div><i
+                            class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Tosh-Qaychi-Qog'oz</div>
+                    <div class="proj-desc">Kompyuterga qarshi RPS o'yini. Score hisoblagichi va jonli animatsiya.</div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+                <div class="proj-card fi" data-d="1"
+                    onclick="window.open('https://shsjjjajsjsj-beep.github.io/Sensorika-sayt-3/')"
+                    style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"><i class="bi bi-flower1"></i></div><i
+                            class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Sensorika</div>
+                    <div class="proj-desc">Sensorika wellnes studio uchun zamonaviy landing page. Xizmatlar va narxlar.
+                    </div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+                <div class="proj-card fi" data-d="2"
+                    onclick="window.open('https://shsjjjajsjsj-beep.github.io/Calculator/')" style="cursor:pointer">
+                    <div class="proj-card-top">
+                        <div class="proj-icon"><i class="bi bi-person-lines-fill"></i></div><i
+                            class="bi bi-arrow-up-right proj-arr"></i>
+                    </div>
+                    <div class="proj-name">Contact List</div>
+                    <div class="proj-desc">Kontaktlar boshqaruvi ilovasi. Qo'shish, tahrirlash, o'chirish va qidirish.
+                    </div>
+                    <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- contact -->
+        <section id="contact">
+            <div class="section-title fade-ai"><i class="bi bi-chat-right-text"></i> / aloqa</div>
+            <div class="contact-ai fade-ai">
+                <div>
+                    <h3>24/7 javob</h3>
+                    <p style="margin: 14px 0 24px; color:var(--text-dim)">Loyiha, hamkorlik yoki savol — men bilan
+                        bog‘lanishingiz bilan tez javob olasiz.</p>
+                    <div><i class="bi bi-envelope"></i> sherbek.dev@frontend.uz<br><i class="bi bi-telegram"></i>
+                        @sattorov_dev</div>
+                </div>
+                <form onsubmit="handleContactAI(event)"><input type="text" placeholder="Ism" required><input
+                        type="email" placeholder="Email" required><textarea rows="3"
+                        placeholder="Xabar (tahlil)"></textarea><button type="submit" class="icon-btn"
+                        style="width:100%; border-radius: 60px; gap:8px"><i class="bi bi-send"></i> Yuborish
+                        </button></form>
+            </div>
+        </section>
+        <footer>© 2025 Sattorov Sherbek — Frontend Developer</footer>
+    </main>
+
+    <!-- modal for apps -->
+    <div id="appModalAI" class="modal-ai">
+        <div class="modal-container-ai">
+            <div
+                style="padding:20px 28px; display:flex; justify-content:space-between; border-bottom:1px solid var(--border-neon)">
+                <span id="modalTitleAI"></span><button class="icon-btn" onclick="closeModalAI()"><i
+                        class="bi bi-x-lg"></i></button>
+            </div>
+            <div id="modalBodyAI" style="flex:1; overflow:auto; padding:24px;"></div>
+        </div>
+    </div>
+
+    <!-- admin panel -->
+    <div id="adminPanelAI" class="admin-panel-ai">
+        <div class="admin-card-ai">
+            <div id="adminLoginUI">
+                <h3><i class="bi bi-shield-check"></i> Admin Panel</h3>
+                <p style="font-size:0.75rem; color:var(--text-dim); margin-bottom:12px;">Login: <b>sherbek_ai</b> |
+                    Parol: <b>ai2025</b></p>
+                <input type="text" id="adminUserAI" placeholder="Login"><input type="password" id="adminPassAI"
+                    placeholder="Parol"><button class="icon-btn" style="width:100%; margin-bottom:10px"
+                    onclick="loginAdminAI()">Kirish</button><button class="icon-btn" style="width:100%"
+                    onclick="closeAdminAI()">Bekor</button>
+            </div>
+            <div id="adminDashAI" style="display:none">
+                <h4><i class="bi bi-cpu"></i> Loyihalarni boshqarish</h4><input id="projNameAI"
+                    placeholder="Nomi"><input id="projDescAI" placeholder="Tavsif"><input id="projTagsAI"
+                    placeholder="teglar (vergul)"><select id="projTypeAI">
+                    <option value="todo">Todo</option>
+                    <option value="resto">Restoran</option>
+                    <option value="calc">Kalkulyator</option>
+                    <option value="rps">RPS</option>
+                    <option value="wellness">Wellness</option>
+                    <option value="contacts">Kontaktlar</option>
+                </select><button class="icon-btn" style="width:100%; margin:8px 0" onclick="addProjectAI()"><i
+                        class="bi bi-plus-circle"></i>
+                    Qo'shish</button>
+                <div id="adminProjListAI"></div><button class="icon-btn" style="width:100%; margin-top:16px"
+                    onclick="logoutAdmin()">Chiqish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========== THEME (yorug' / qorong'i) ==========
+        const bodyEl = document.body;
+        const themeBtn = document.getElementById('themeToggleAI');
+        const themeIcon = themeBtn.querySelector('i');
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                bodyEl.classList.add('dark');
+                themeIcon.className = 'bi bi-sun-fill';
+                localStorage.setItem('ai_theme', 'dark');
+            } else {
+                bodyEl.classList.remove('dark');
+                themeIcon.className = 'bi bi-moon-stars';
+                localStorage.setItem('ai_theme', 'light');
+            }
+        }
+        themeBtn.addEventListener('click', () => {
+            if (bodyEl.classList.contains('dark')) setTheme('light');
+            else setTheme('dark');
+        });
+        const savedTheme = localStorage.getItem('ai_theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');  // default yorug'
+
+        // =========== NAVBAR SCROLL ==========
+        const navbarEl = document.getElementById('aiNavbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbarEl.classList.add('scrolled');
+            else navbarEl.classList.remove('scrolled');
+        });
+
+        // fade observer
+        const fadeEls = document.querySelectorAll('.fade-ai');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        fadeEls.forEach(el => fadeObserver.observe(el));
+
+        // =========== PROJECTS (dinamik) ==========
+        let projectsAI = JSON.parse(localStorage.getItem('sherbek_ai_projects_light') || JSON.stringify([
+            { id: 1, name: 'AI TaskFlow', desc: 'Sun’iy intellekt yordamida vazifalarni prioritetlash', tags: ['React', 'AI'], type: 'todo' },
+            { id: 2, name: 'Neural Resto', desc: 'Aqlli menyu va ovozli buyurtma', tags: ['JS', 'API'], type: 'resto' },
+            { id: 3, name: 'DeepCalc', desc: 'Kalkulyator + ML regression', tags: ['JS', 'TensorFlow'], type: 'calc' },
+            { id: 4, name: 'RPS AI', desc: 'Kompyuter oldindan bashorat qiladi', tags: ['Game', 'AI'], type: 'rps' },
+            { id: 5, name: 'SensAI', desc: 'Wellness + emotion AI tahlili', tags: ['HTML', 'JS'], type: 'wellness' },
+            { id: 6, name: 'ContactMind', desc: 'Kontaktlarni NLP orqali saralash', tags: ['JS', 'localStorage'], type: 'contacts' }
+        ]));
+
+        function saveProjectsAI() { localStorage.setItem('sherbek_ai_projects_light', JSON.stringify(projectsAI)); }
+        function escapeHtml(str) { return String(str).replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+
+        function renderProjectsAI() {
+            const container = document.getElementById('projectsGridAI');
+            if (!container) return;
+            container.innerHTML = projectsAI.map(p => `
+      <div class="proj-card fade-ai" onclick="openAppModalAI('${p.type}')">
+        <i class="bi bi-cpu" style="font-size:2rem; color:var(--accent-cyan)"></i>
+        <h3 style="margin:12px 0">${escapeHtml(p.name)}</h3>
+        <p style="color: var(--text-dim);">${escapeHtml(p.desc)}</p>
+        <div style="margin-top:14px; display:flex; gap:6px;">${p.tags.map(t => `<span style="background:rgba(0,139,116,0.12); border-radius:40px; padding:2px 12px; font-size:0.7rem;">${escapeHtml(t)}</span>`).join('')}</div>
+      </div>
+    `).join('');
+        }
+
+        // Mini app render (todo, rest, calc...)
+        function renderTodoAI(c) {
+            let todos = JSON.parse(localStorage.getItem('ai_todos') || '[]');
+            const build = () => { c.innerHTML = `<div><h3>🧠 AI Todo</h3><div style="display:flex; gap:8px; margin:16px 0"><input id="aiTodoInput" placeholder="Vazifa..." style="flex:1"><button class="icon-btn" onclick="addAITodo()">Qo'shish</button></div><ul>${todos.map((t, i) => `<li style="display:flex; gap:12px; margin-bottom:10px"><span style="flex:1; ${t.done ? 'line-through' : ''}">${escapeHtml(t.text)}</span><button class="icon-btn" onclick="toggleAITodo(${i})">✓</button><button class="icon-btn" onclick="delAITodo(${i})">🗑️</button></li>`).join('')}</ul></div>`; };
+            window.addAITodo = () => { let inp = document.getElementById('aiTodoInput'); if (inp.value.trim()) { todos.push({ text: inp.value.trim(), done: false }); localStorage.setItem('ai_todos', JSON.stringify(todos)); build(); inp.value = ''; } };
+            window.toggleAITodo = (i) => { todos[i].done = !todos[i].done; localStorage.setItem('ai_todos', JSON.stringify(todos)); build(); };
+            window.delAITodo = (i) => { todos.splice(i, 1); localStorage.setItem('ai_todos', JSON.stringify(todos)); build(); };
+            build();
+        }
+        function renderRestoAI(c) { c.innerHTML = `<div><h3>🍽️ AI Restoran</h3><p>Osh, kabob, lag'mon — AI sizga eng yaxshi taomni tavsiya qiladi.</p><div class="stat-card">⭐ 4.9</div></div>`; }
+        function renderCalcAI(c) { c.innerHTML = `<div><div style="background:rgba(0,0,0,0.05); padding:20px; border-radius:28px"><div id="screenAI" style="font-size:2rem; text-align:right">0</div><div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px">${'789/456*123-0.=+'.split('').map(k => `<button class="icon-btn" onclick="calcAI('${k}')">${k}</button>`).join('')}</div></div><script>let exprAI='0'; function updateAI(){document.getElementById('screenAI').innerText=exprAI;} window.calcAI=(k)=>{ if(k==='='){ try{exprAI=eval(exprAI)}catch(e){exprAI='Error'} }else if(exprAI==='0') exprAI=k; else exprAI+=k; updateAI(); };updateAI();<\/script></div>`; }
+        function renderRPSAI(c) { let score = { w: 0, l: 0 }; const play = (ch) => { let bot = ['🪨', '✂️', '📄'][Math.floor(Math.random() * 3)]; let res = ''; if (ch === bot) res = 'Durang'; else if ((ch === '🪨' && bot === '✂️') || (ch === '✂️' && bot === '📄') || (ch === '📄' && bot === '🪨')) { score.w++; res = 'G\'alaba' } else { score.l++; res = 'Yutqazding' } document.getElementById('rpsAI_res').innerHTML = `Siz: ${ch} | AI: ${bot} — ${res}<br>⭐ ${score.w} : ${score.l}`; }; c.innerHTML = `<div><h3>🤖 AI RPS</h3><div style="display:flex; gap:12px;"><button class="icon-btn" onclick="window.rpsAIplay('🪨')">🪨</button><button class="icon-btn" onclick="window.rpsAIplay('✂️')">✂️</button><button class="icon-btn" onclick="window.rpsAIplay('📄')">📄</button></div><div id="rpsAI_res"></div></div>`; window.rpsAIplay = play; }
+        function renderWellnessAI(c) { c.innerHTML = `<div><h3>🌿 AI Wellness</h3><p>Meditatsiya, aromaterapiya, sensorika — sun'iy intellekt bilan shug'ullaning.</p></div>`; }
+        function renderContactsAI(c) {
+            let contacts = JSON.parse(localStorage.getItem('ai_contacts') || '[]');
+            const build = () => { c.innerHTML = `<div><h3>📇 AI ContactMind</h3><div style="display:flex; gap:8px; margin:16px 0"><input id="aiCname" placeholder="Ism"><input id="aiCphone" placeholder="Telefon"><button class="icon-btn" onclick="addAIContact()">➕</button></div><ul>${contacts.map((con, i) => `<li style="display:flex; justify-content:space-between">${escapeHtml(con.name)} - ${escapeHtml(con.phone)}<button class="icon-btn" onclick="delAIContact(${i})"><i class="bi bi-trash"></i></button></li>`).join('')}</ul></div>`; };
+            window.addAIContact = () => { let n = document.getElementById('aiCname')?.value, p = document.getElementById('aiCphone')?.value; if (n) { contacts.push({ name: n, phone: p }); localStorage.setItem('ai_contacts', JSON.stringify(contacts)); build(); } };
+            window.delAIContact = (i) => { contacts.splice(i, 1); localStorage.setItem('ai_contacts', JSON.stringify(contacts)); build(); };
+            build();
+        }
+
+        function openAppModalAI(type) {
+            const modal = document.getElementById('appModalAI');
+            const titleSpan = document.getElementById('modalTitleAI');
+            const bodyDiv = document.getElementById('modalBodyAI');
+            titleSpan.innerHTML = `<i class="bi bi-robot"></i> AI — ${type}`;
+            if (type === 'todo') renderTodoAI(bodyDiv);
+            else if (type === 'resto') renderRestoAI(bodyDiv);
+            else if (type === 'calc') renderCalcAI(bodyDiv);
+            else if (type === 'rps') renderRPSAI(bodyDiv);
+            else if (type === 'wellness') renderWellnessAI(bodyDiv);
+            else if (type === 'contacts') renderContactsAI(bodyDiv);
+            modal.classList.add('open');
+        }
+        function closeModalAI() { document.getElementById('appModalAI').classList.remove('open'); }
+        document.getElementById('appModalAI')?.addEventListener('click', (e) => { if (e.target === document.getElementById('appModalAI')) closeModalAI(); });
+
+        // =========== ADMIN PANEL (ishlaydi) ==========
+        function openAdminAI() { document.getElementById('adminPanelAI').classList.add('open'); document.getElementById('adminLoginUI').style.display = 'block'; document.getElementById('adminDashAI').style.display = 'none'; }
+        function closeAdminAI() { document.getElementById('adminPanelAI').classList.remove('open'); }
+        function loginAdminAI() {
+            let u = document.getElementById('adminUserAI').value;
+            let p = document.getElementById('adminPassAI').value;
+            if (u === 'sherbek_ai' && p === 'ai2025') {
+                document.getElementById('adminLoginUI').style.display = 'none';
+                document.getElementById('adminDashAI').style.display = 'block';
+                renderAdminProjListAI();
+            } else alert('Xato login yoki parol! (sherbek_ai / ai2025)');
+        }
+        function renderAdminProjListAI() {
+            const listDiv = document.getElementById('adminProjListAI');
+            if (!listDiv) return;
+            listDiv.innerHTML = projectsAI.map(p => `<div style="background:rgba(0,139,116,0.1); border-radius:20px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between"><div><strong>${escapeHtml(p.name)}</strong><br><small>${p.type}</small></div><button class="icon-btn" style="width:auto; padding:4px 12px" onclick="deleteProjectAI(${p.id})"><i class="bi bi-trash"></i> O'chirish</button></div>`).join('');
+        }
+        window.addProjectAI = () => {
+            let name = document.getElementById('projNameAI').value.trim();
+            if (!name) return alert("Loyiha nomi kerak");
+            let newId = Date.now();
+            projectsAI.push({
+                id: newId,
+                name: name,
+                desc: document.getElementById('projDescAI').value.trim() || "AI loyihasi",
+                tags: document.getElementById('projTagsAI').value.split(',').map(s => s.trim()),
+                type: document.getElementById('projTypeAI').value
+            });
+            saveProjectsAI(); renderProjectsAI(); renderAdminProjListAI();
+            document.getElementById('projNameAI').value = ''; document.getElementById('projDescAI').value = ''; document.getElementById('projTagsAI').value = '';
+            alert("Loyiha qo'shildi");
+        };
+        window.deleteProjectAI = (id) => { projectsAI = projectsAI.filter(p => p.id !== id); saveProjectsAI(); renderProjectsAI(); renderAdminProjListAI(); };
+        window.logoutAdminAI = () => { closeAdminAI(); };
+        document.getElementById('adminPanelAI')?.addEventListener('click', (e) => { if (e.target === document.getElementById('adminPanelAI')) closeAdminAI(); });
+        window.handleContactAI = (e) => { e.preventDefault(); alert('🤖 AI yordamchisi: xabaringiz qabul qilindi.'); e.target.reset(); };
+        renderProjectsAI();
+    </script>
+</body>
+
+</html>
